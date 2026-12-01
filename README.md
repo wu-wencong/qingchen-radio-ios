@@ -93,3 +93,5 @@ QingchenRadio/
 ```
 
 <!-- build-trigger-v12 -->
+
+<!-- build-trigger-v12-macos-latest -->
