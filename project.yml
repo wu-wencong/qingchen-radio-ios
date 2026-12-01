@@ -23,10 +23,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wuwencong.qingchenradio
         PRODUCT_NAME: QingchenRadio
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Manual
         DEVELOPMENT_TEAM: ""
     info:
@@ -34,8 +34,8 @@ targets:
       properties:
         CFBundleDisplayName: 私人电台
         CFBundleName: QingchenRadio
-        CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "3"
         LSRequiresIPhoneOS: true
         UIUserInterfaceStyle: Dark
         UIBackgroundModes:
@@ -45,6 +45,11 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations_ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
 
