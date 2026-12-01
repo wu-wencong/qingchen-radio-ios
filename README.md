@@ -91,3 +91,5 @@ QingchenRadio/
   Assets.xcassets/               台标 + App 图标（1024）
 .github/workflows/build-ipa.yml  编译流水线
 ```
+
+<!-- build-trigger-v12 -->
