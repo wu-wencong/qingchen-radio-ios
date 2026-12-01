@@ -99,3 +99,5 @@ QingchenRadio/
 <!-- build-trigger-v12-macos14 -->
 
 <!-- macos14-build-1796114574 -->
+
+<!-- macos15intel-1796114917 -->
