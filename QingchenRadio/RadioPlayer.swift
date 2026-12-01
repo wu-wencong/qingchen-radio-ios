@@ -5,12 +5,13 @@ import MediaPlayer
 import Combine
 
 /// 电台播放核心：AVPlayer + 后台播放 + 锁屏/车机远程控制
+/// 每台只一路源，播不了只在同路上重试，不再自动换源。
 final class RadioPlayer: ObservableObject {
 
     @Published private(set) var index: Int = 0
     @Published private(set) var isPlaying: Bool = false
     @Published private(set) var isBuffering: Bool = false
-    @Published private(set) var statusText: String = "轻触任意电台开始收听"
+    @Published private(set) var statusText: String = "轻触开始收听"
 
     let stations = Station.all
     var current: Station { stations[index] }
@@ -19,11 +20,7 @@ final class RadioPlayer: ObservableObject {
     private var statusObs: NSKeyValueObservation?
     private var tcObs: NSKeyValueObservation?
     private var retryTask: DispatchWorkItem?
-    private var retryLeft = 2
-    /// 当前在第几路源上。一个台可能挂了 2~3 路，一路不通就往下换
-    private var sourceIndex = 0
-    /// 当前源的名字，状态栏里能看出是不是换到备用线上了
-    @Published private(set) var currentSourceName: String = ""
+    private var retryLeft = 3
     private var didAutoStart = false
 
     init() {
@@ -54,8 +51,7 @@ final class RadioPlayer: ObservableObject {
 
     func tune(to i: Int) {
         retryTask?.cancel()
-        retryLeft = 2
-        sourceIndex = 0
+        retryLeft = 3
         index = ((i % stations.count) + stations.count) % stations.count
         load()
     }
@@ -87,13 +83,11 @@ final class RadioPlayer: ObservableObject {
         refreshNowPlaying()
     }
 
-    // MARK: - 装载与重试
+    // MARK: - 装载与重试（同一路）
 
     private func load() {
         let s = current
-        if sourceIndex < 0 || sourceIndex >= s.sources.count { sourceIndex = 0 }
-        let src = s.sources[sourceIndex]
-        currentSourceName = src.name
+        let src = s.sources[0]
         teardown()
 
         activateSession()
@@ -112,10 +106,10 @@ final class RadioPlayer: ObservableObject {
             DispatchQueue.main.async {
                 switch it.status {
                 case .readyToPlay:
-                    self.retryLeft = 2
+                    self.retryLeft = 3
                     self.isBuffering = false
                     self.isPlaying = true
-                    self.statusText = "正在播放 · \(self.currentSourceName)"
+                    self.statusText = "正在播放"
                     self.refreshNowPlaying()
                 case .failed:
                     self.scheduleRetry()
@@ -144,36 +138,22 @@ final class RadioPlayer: ObservableObject {
         refreshNowPlaying()
     }
 
+    /// 播不了只在同一路重试（多半是没开热点），不再切备用源
     private func scheduleRetry() {
         retryTask?.cancel()
-        let s = current
-        let delay: Double
-        let msg: String
-
-        if sourceIndex + 1 < s.sources.count {
-            // 还有备用线路：直接换过去，比在同一条死路上重试有用
-            sourceIndex += 1
-            delay = 1.0
-            msg = "主线路没通，切到\(s.sources[sourceIndex].name)…"
-        } else if retryLeft > 0 {
-            // 所有线路都试过了，回主源再来一轮（有些台是瞬时抖动）
-            retryLeft -= 1
-            sourceIndex = 0
-            delay = 1.5
-            msg = "线路不稳，正在重试…"
-        } else {
+        guard retryLeft > 0 else {
             isBuffering = false
             isPlaying = false
-            statusText = "这条线路暂时打不开，换一台试试"
+            statusText = "连不上，检查网络后重开 App"
             refreshNowPlaying()
             return
         }
-
+        retryLeft -= 1
         isBuffering = true
-        statusText = msg
+        statusText = "线路不稳，正在重试…"
         let task = DispatchWorkItem { [weak self] in self?.load() }
         retryTask = task
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: task)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: task)
     }
 
     private func teardown() {
