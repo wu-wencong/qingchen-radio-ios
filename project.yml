@@ -23,8 +23,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wuwencong.qingchenradio
         PRODUCT_NAME: QingchenRadio
-        MARKETING_VERSION: "1.2"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.3"
+        CURRENT_PROJECT_VERSION: "4"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Manual
@@ -34,8 +34,8 @@ targets:
       properties:
         CFBundleDisplayName: 私人电台
         CFBundleName: QingchenRadio
-        CFBundleShortVersionString: "1.2"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "1.3"
+        CFBundleVersion: "4"
         LSRequiresIPhoneOS: true
         UIUserInterfaceStyle: Dark
         UIBackgroundModes:

@@ -31,7 +31,7 @@ struct Station: Identifiable {
                 subtitle: "晨间轻音乐",
                 art: "st_01",
                 sources: [
-                    Source(name: "主线路", urlString: "https://ls.qingting.fm/live/4915.m3u8", kbps: 66)
+                    Source(name: "主线路", urlString: "https://ls.qingting.fm/live/4915.m3u8", kbps: 65)
                 ]),
 
         Station(id: 1,
@@ -39,7 +39,7 @@ struct Station: Identifiable {
                 subtitle: "华语流行",
                 art: "st_02",
                 sources: [
-                    Source(name: "fm891", urlString: "https://live.fm891.net/192k.aac", kbps: 200)
+                    Source(name: "fm891", urlString: "https://live.fm891.net/192k.aac", kbps: 269)
                 ]),
 
         Station(id: 2,
